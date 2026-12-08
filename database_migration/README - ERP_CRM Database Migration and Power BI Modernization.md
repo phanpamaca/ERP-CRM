@@ -148,12 +148,12 @@ SQL Server schema names are distinct from database names. This project uses data
 Power BI source changes can break Navigation steps, column types, relationships, or DAX if names/types differ. Validate every report page after refresh.
 ## Portfolio evidence to add
 Add your own screenshots to `docs/evidence/` (create the folder) after removing credentials and sensitive information:
-SQLite source tables and row counts.
-MySQL tables and row counts.
-Power BI dashboard using CSV.
-Power Query source changed from CSV to MySQL.
-MySQL-to-SQL Server SSMA conversion and synchronization.
-SSMA data migration report.
-SQL Server row-count and relationship validation.
-Power BI report refreshed from SQL Server.
+- SQLite source tables and row counts.
+- MySQL tables and row counts.
+- Power BI dashboard using CSV.
+- Power Query source changed from CSV to MySQL.
+- MySQL-to-SQL Server SSMA conversion and synchronization.
+- SSMA data migration report.
+- SQL Server row-count and relationship validation.
+- Power BI report refreshed from SQL Server.
 Only label a stage completed when you have evidence that it ran successfully.
