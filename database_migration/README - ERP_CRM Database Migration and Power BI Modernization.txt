@@ -1,14 +1,17 @@
-ERP/CRM Database Migration & Power BI Modernization
-Portfolio project | SQLite → MySQL → Power BI CSV → Power BI MySQL → SQL Server
+# ERP/CRM Database Migration & Power BI Modernization
+## Portfolio project | SQLite → MySQL → Power BI CSV → Power BI MySQL → SQL Server
 This project documents an end-to-end data migration and business intelligence modernization workflow using a small synthetic ERP/CRM sales dataset. It demonstrates database migration, data validation, Power Query source changes, and report continuity across database platforms.
-> **Portfolio transparency:** The MySQL → SQL Server migration was completed with SQL Server Migration Assistant (SSMA) and the migration report showed 100% success for 420 rows: 100 customers, 20 products, and 300 orders. The other stages are documented as reproducible workflows and should only be marked “completed” after you run and validate them in your own environment. No PBIX file, source database, or screenshots are included in this repository unless you add them.
-Project objectives
+> **Portfolio transparency:** The MySQL → SQL Server migration was completed with SQL Server Migration Assistant (SSMA) and the migration report showed 100% success for 420 rows: 100 customers, 20 products, and 300 orders. The other stages are documented as reproducible workflows and should only be marked “completed” after you run and validate them in your own environment. 
+******************************************************************************************************
+No PBIX file, source database, or screenshots are included in this repository unless you add them.
+******************************************************************************************************
+## Project objectives
 Move a relational ERP/CRM dataset from SQLite to MySQL.
-Build and update a Power BI dashboard using a CSV extract.
+Verify and update existing Power BI dashboard using CVS file from SQLite.
 Change the Power BI dashboard source from CSV to a MySQL view.
 Migrate MySQL database objects and data to SQL Server.
 Repoint the existing Power BI report from MySQL to SQL Server while preserving report design and measures.
-Architecture
+## Architecture
 ```text
 SQLite database
       |
@@ -34,7 +37,7 @@ SQL Server: ERP_CRM
 Power BI (SQL Server)
 ```
 The CSV stage is a reporting-source path from the same dataset; it is not a database migration into MySQL. The later source changes demonstrate how an existing Power BI report can move from file-based data to MySQL and then SQL Server.
-Dataset
+## Dataset
 Synthetic sample entities:
 Table	Purpose	Expected rows
 `customers`	Customer master data	100
@@ -46,7 +49,7 @@ Core relationships:
 `orders.product_id` → `products.product_id`
 The reporting view exposes order, customer, product, quantity, price, and calculated revenue fields.
 Data note: This is synthetic demonstration data. It is not real company or customer information. Dates and revenue are generated for portfolio demonstration and should not be represented as actual business performance.
-Technology stack
+## Technology stack
 SQLite
 MySQL 9.x / MySQL Workbench
 MySQL Connector/ODBC
@@ -55,7 +58,7 @@ Microsoft Power BI Desktop / Power Query (M)
 SQL Server 2025 Developer Edition / SSMS
 SQL Server Migration Assistant (SSMA) for MySQL
 Exact versions and connection settings may differ by machine. Do not commit passwords, connection strings containing secrets, or private customer data.
-Repository map
+## Repository map
 ```text
 erp-crm-database-migration-portfolio/
 ├── README.md
@@ -86,7 +89,7 @@ erp-crm-database-migration-portfolio/
     └── validation/
         └── dashboard-validation-checklist.md
 ```
-Quick start
+## Quick start
 1. Prepare the Python environment
 ```bash
 python -m venv .venv
@@ -128,7 +131,7 @@ Destination schema: `erp_crm`
 For a different computer, use that computer's actual SQL Server instance name. Do not copy the example instance name blindly.
 8. Validate
 Run `scripts/sqlserver/validate_migration.sql` in SSMS. Expected counts for the sample dataset are 100 customers, 20 products, and 300 orders.
-Key migration considerations
+## Key migration considerations
 Back up source data before migration.
 Load customers and products before orders when foreign keys are enforced.
 Do not use pandas `if_exists="replace"` on production tables: it can drop and recreate tables, losing keys, indexes, and constraints.
@@ -137,7 +140,7 @@ Compare row counts and business totals between source and destination.
 A successful SSMA row migration does not by itself prove every constraint, index, or report measure is correct.
 SQL Server schema names are distinct from database names. This project uses database `ERP_CRM` and schema `erp_crm`.
 Power BI source changes can break Navigation steps, column types, relationships, or DAX if names/types differ. Validate every report page after refresh.
-Portfolio evidence to add
+## Portfolio evidence to add
 Add your own screenshots to `docs/evidence/` (create the folder) after removing credentials and sensitive information:
 SQLite source tables and row counts.
 MySQL tables and row counts.
@@ -148,6 +151,3 @@ SSMA data migration report.
 SQL Server row-count and relationship validation.
 Power BI report refreshed from SQL Server.
 Only label a stage completed when you have evidence that it ran successfully.
-Suggested resume bullet
-Built and documented an end-to-end synthetic ERP/CRM data modernization workflow spanning SQLite, MySQL, CSV-based Power BI reporting, and SQL Server; used Python/SQLAlchemy, Power Query, SSMA, and SQL validation to transfer and verify relational data while maintaining an existing BI report structure.
-Adjust this bullet to match only the stages you personally executed and validated.
