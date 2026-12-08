@@ -108,20 +108,25 @@ $env:MYSQL_USER = "erp_user"
 $env:MYSQL_PASSWORD = "YOUR_PASSWORD"
 ```
 For SQLite, set `SQLITE_PATH` to the path of your source `.db` file.
+
 3. Run the SQLite-to-MySQL migration
 ```bash
 python scripts/python/migrate_sqlite_to_mysql.py
 ```
 The script expects the source SQLite database to contain `customers`, `products`, and `orders`. It loads parent tables before the child table and uses SQLAlchemy/pandas. Review the destination table definitions and constraints after loading; this starter migration script does not claim to reproduce every source constraint or index automatically.
+
 4. Create the MySQL reporting view
 Run `scripts/mysql/create_reporting_view.sql` in MySQL Workbench.
+
 5. Export a CSV snapshot
 ```bash
 python scripts/python/export_mysql_view_to_csv.py
 ```
 The default output is `exports/final_dataset.csv`. The `exports/` folder is ignored by Git because generated data extracts should be reviewed before publishing.
+
 6. Build or update the Power BI report
 Use the M query examples in `powerbi/m-query/`. Preserve the existing query name (for example, `final_dataset`) when changing its source so visuals and measures have the best chance of remaining connected.
+
 7. Migrate MySQL to SQL Server
 Use SSMA for MySQL to convert/synchronize the schema and migrate data. The completed migration in this project used:
 MySQL source: `localhost:3306`, database `erp_crm`
@@ -129,6 +134,7 @@ SQL Server instance: `Euroamerasia\CCTC`
 Destination database: `ERP_CRM`
 Destination schema: `erp_crm`
 For a different computer, use that computer's actual SQL Server instance name. Do not copy the example instance name blindly.
+
 8. Validate
 Run `scripts/sqlserver/validate_migration.sql` in SSMS. Expected counts for the sample dataset are 100 customers, 20 products, and 300 orders.
 ## Key migration considerations
