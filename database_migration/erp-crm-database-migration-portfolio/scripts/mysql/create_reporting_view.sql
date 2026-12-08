@@ -1,0 +1,20 @@
+USE erp_crm;
+
+CREATE OR REPLACE VIEW vw_order_details AS
+SELECT
+    o.order_id,
+    o.order_date,
+    c.customer_id,
+    c.name AS customer_name,
+    c.city,
+    c.email,
+    p.product_id,
+    p.product_name,
+    p.price,
+    o.quantity,
+    (p.price * o.quantity) AS revenue
+FROM orders AS o
+INNER JOIN customers AS c
+    ON o.customer_id = c.customer_id
+INNER JOIN products AS p
+    ON o.product_id = p.product_id;
